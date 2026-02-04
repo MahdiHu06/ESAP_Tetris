@@ -3,6 +3,7 @@
 #include "hardware/spi.h"
 #include "pico/stdlib.h"
 #include "hardware/gpio.h"
+#include "hardware/dma.h"
 #include <stdio.h>
 
 class sdcard
@@ -24,8 +25,6 @@ public:
     int sclk;
     int baud;
     spi_inst_t *spi_hw;
-    uint8_t in_buffer[16000];
-    uint8_t out_buffer[16000];
 
     /// @brief init spi channel
     void init();
@@ -33,17 +32,30 @@ public:
     /// @brief reset
     void reset();
 
+    /// @brief sends cmd (read or write) to sd card
+    /// @param spi_handle spi instance
+    /// @param cmd sd card command
+    /// @param id register id
+    /// @param crc crc bytes
+    /// @return
+    bool send_cd_cmd(uint8_t cmd, uint32_t id, uint8_t crc);
+
     /// @brief sends data
     /// @param id id of register in sdcard
     /// @param data data in register
     /// @return true if success, false if error
-    bool send_spi(uint32_t id, uint8_t *data);
+    bool write_sd(uint32_t id, uint8_t *data);
 
     /// @brief receives into buffer
     /// @param id id of register in sdcard
     /// @param buffer buffer in which data is stored
     /// @return true if success, false if error
-    bool receive_spi(uint32_t id, uint8_t *buffer);
+    bool read_sd(uint32_t id, uint8_t *buffer);
+
+    // TODO
+    void init_dma();
+
+    bool read_sd_dma(uint32_t id, uint8_t *buffer);
 
 private:
 };
