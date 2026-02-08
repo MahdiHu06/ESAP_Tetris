@@ -3,7 +3,7 @@
 void sdcard::init_spi()
 {
     // enable spi_hw
-    if (spi_init(spi_hw, baud) != baud)
+    if (spi_init(spi_hw, baud) != (uint)baud)
     {
         printf("Error with spi_init()\n");
         return;

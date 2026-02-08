@@ -10,8 +10,8 @@ class buffer
 public:
     buffer();
 
-    uint8_t in_buffer[16000];
-    uint8_t out_buffer[16000];
+    uint8_t in_buffer[512];
+    uint8_t out_buffer[512];
 
 private:
 };
