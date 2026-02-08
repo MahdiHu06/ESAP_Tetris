@@ -25,9 +25,11 @@ public:
     int sclk;
     int baud;
     spi_inst_t *spi_hw;
+    dma_channel_config_t in_dma;
+    dma_channel_config_t out_dma;
 
     /// @brief init spi channel
-    void init();
+    void init_spi();
 
     /// @brief reset
     void reset();
@@ -53,9 +55,20 @@ public:
     bool read_sd(uint32_t id, uint8_t *buffer);
 
     // TODO
-    void init_dma();
+    /// @brief gets and configures DMA channels
+    void init_dma(uint8_t *in_buffer, uint8_t *out_buffer);
 
+    /// @brief reads from sd card using dma
+    /// @param id
+    /// @param buffer
+    /// @return true if success, false if error
     bool read_sd_dma(uint32_t id, uint8_t *buffer);
+
+    /// @brief writes to sd card using dma
+    /// @param id
+    /// @param buffer
+    /// @return true if success, false if error
+    bool write_sd_dma(uint32_t id, uint8_t *buffer);
 
 private:
 };

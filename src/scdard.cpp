@@ -1,6 +1,6 @@
 #include "sdcard.hpp"
 
-void sdcard::init()
+void sdcard::init_spi()
 {
     // enable spi_hw
     if (spi_init(spi_hw, baud) != baud)
@@ -170,12 +170,121 @@ bool sdcard::read_sd(uint32_t id, uint8_t *buffer)
     return true;
 }
 
-// TO BE IMPLEMENTED
-
-void init_dma()
+void sdcard::init_dma(uint8_t *in_buffer, uint8_t *out_buffer)
 {
+    // get tx channel
+    out_dma = dma_channel_get_default_config(0);
+    channel_config_set_dreq(&out_dma, spi_get_index(spi_hw) ? DREQ_SPI1_TX : DREQ_SPI0_TX);
+    // get rx channel
+    in_dma = dma_channel_get_default_config(1);
+    channel_config_set_dreq(&in_dma, spi_get_index(spi_hw) ? DREQ_SPI1_RX : DREQ_SPI0_RX);
+    channel_config_set_read_increment(&in_dma, false);
+    channel_config_set_write_increment(&in_dma, true);
+
+    // configure tx channel
+    dma_channel_configure(
+        0,
+        &out_dma,
+        &spi_get_hw(spi_hw)->dr,
+        out_buffer,
+        512,
+        false);
+    // configure rx channel
+    dma_channel_configure(
+        1,
+        &in_dma,
+        in_buffer,
+        &spi_get_hw(spi_hw)->dr,
+        512,
+        false);
 }
 
-bool read_sd_dma(uint32_t id, uint8_t *buffer)
+bool sdcard::read_sd_dma(uint32_t id, uint8_t *buffer)
 {
+    gpio_put(cs, 0);
+    // send CMD17 (read single block)
+    if (!send_cd_cmd(17, id, 0xFF))
+    {
+        gpio_put(cs, 1);
+        printf("read_sd error: send cmd\n");
+        return false;
+    }
+
+    // Poll for data token
+    uint8_t token = 0xFF;
+    for (int i = 0; i < 10000; i++)
+    {
+        spi_read_blocking(spi_hw, 0xFF, &token, 1);
+        if (token != 0xFF)
+            break;
+    }
+    if (token != 0xFE)
+    {
+        gpio_put(cs, 1);
+        printf("read_sd error: data token\n");
+        return false;
+    }
+
+    // dma read
+    dma_channel_set_trans_count(0, 512, false);
+    dma_channel_set_trans_count(1, 512, false);
+    dma_channel_start(0);
+    dma_channel_start(1);
+    dma_channel_wait_for_finish_blocking(1);
+
+    // read and discard 2 byte crc
+    uint8_t crc[2];
+    if (spi_read_blocking(spi_hw, 0xFF, crc, 2) != 2)
+    {
+        gpio_put(cs, 1);
+        printf("read_sd error: crc\n");
+        return false;
+    }
+    gpio_put(cs, 1);
+
+    return true;
+}
+
+bool sdcard::write_sd_dma(uint32_t id, uint8_t *buffer)
+{
+    gpio_put(cs, 0);
+
+    // send CMD24 (write block)
+    if (!send_cd_cmd(24, id, 0xFF))
+    {
+        gpio_put(cs, 1);
+        printf("write_sd error: send cmd\n");
+        return false;
+    }
+
+    // send start token
+    uint8_t token = 0xFE;
+    if (spi_write_blocking(spi_hw, &token, 1) != 1)
+    {
+        gpio_put(cs, 1);
+        printf("write_sd error: start token\n");
+        return false;
+    }
+
+    // dma write
+    dma_channel_set_trans_count(0, 512, false);
+    dma_channel_set_trans_count(1, 512, false);
+    dma_channel_start(0);
+    dma_channel_start(1);
+    dma_channel_wait_for_finish_blocking(1);
+
+    // send 2 byte crc
+    uint8_t dummy_crc[2] = {0xFF, 0xFF};
+    spi_write_blocking(spi_hw, dummy_crc, 2);
+
+    // wait for sd card to finish writing
+    uint8_t busy = 0x00;
+    while (busy == 0x00)
+    {
+        spi_read_blocking(spi_hw, 0xFF, &busy, 1);
+    }
+
+    gpio_put(cs, 1);
+
+    return true;
 }
