@@ -1,0 +1,17 @@
+.program i2s
+.side_set 2
+
+                    ;        /--- LRCLK
+                    ;        |/-- BCLK
+leftloop:           ;        ||
+    out pins, 1       side 0b10
+    jmp x-- leftloop  side 0b11
+    out pins, 1       side 0b00
+    set x, 14         side 0b01
+
+rightloop:
+    out pins, 1       side 0b00
+    jmp x-- rightloop  side 0b01
+    out pins, 1       side 0b10
+public entry_point:
+    set x, 14         side 0b11
