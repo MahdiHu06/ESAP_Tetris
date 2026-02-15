@@ -9,7 +9,7 @@
 class sdcard
 {
 public:
-    sdcard(int cs_pin, int mosi_pin, int miso_pin, int sclk_pin, int baud_in, spi_inst_t *spi_in)
+    sdcard(int cs_pin = 28, int mosi_pin = 27, int miso_pin = 25, int sclk_pin = 26, int baud_in = 12500000, spi_inst_t *spi_in = spi1)
     {
         cs = cs_pin;
         mosi = mosi_pin;

@@ -3,7 +3,7 @@
 void sdcard::init_spi()
 {
     // enable spi_hw
-    if (spi_init(spi_hw, baud) != (uint)baud)
+    if (spi_init(spi_hw, 400000) != (uint)400000)
     {
         printf("Error with spi_init()\n");
         return;
@@ -20,7 +20,73 @@ void sdcard::init_spi()
     gpio_set_dir(cs, GPIO_OUT);
     gpio_put(cs, 1);
 
-    reset();
+    uint8_t dummy = 0xFF;
+    for (int i = 0; i < 10; i++)
+    {
+        spi_write_blocking(spi_hw, &dummy, 1);
+    }
+
+    gpio_put(cs, 0);
+
+    uint8_t status;
+    bool ready = false;
+    for (int i = 0; i < 10; i++)
+    {
+        status = send_cd_cmd(0, 0, 0x95); // 0x95 is hardcoded CRC for CMD0
+        if (status == 0x01)
+        {
+            ready = true;
+            break;
+        }
+    }
+    if (!ready)
+        return;
+
+    status = send_cd_cmd(8, 0x000001AA, 0x87);
+    if (status == 0x01)
+    {
+        // Must read 4 bytes of trailing data after CMD8 R1 response
+        uint8_t trailing[4];
+        spi_read_blocking(spi_hw, 0xFF, trailing, 4);
+        if (trailing[3] != 0xAA)
+        {
+            printf("possible voltage mismatch\n");
+            return;
+        }
+    }
+
+    int count = 0;
+    while (count < 1000)
+    {
+        count++;
+        send_cd_cmd(55, 0, 0xFF); // CMD55: Prep for App Command
+        status = send_cd_cmd(41, 0x40000000, 0xFF);
+        if (status == 0x00)
+            break;
+
+        sleep_ms(1);
+    }
+
+    uint8_t ocr[4];
+    status = send_cd_cmd(58, 0, 0xFF); // Read OCR
+    if (status == 0x00)
+    {
+        spi_read_blocking(spi_hw, 0xFF, ocr, 4);
+
+        // Check Bit 30 of the OCR response (CCS - Card Capacity Status)
+        if (ocr[0] & 0x40)
+        {
+            printf("block addressng\n");
+        }
+        else
+        {
+            printf("byte addressng\n");
+        }
+    }
+
+    gpio_put(cs, 1);
+
+    spi_set_baudrate(spi_hw, baud);
 }
 
 void sdcard::reset()
