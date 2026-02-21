@@ -10,28 +10,7 @@ typedef struct{
     int width;
     int height;
 }Shape;
-/*
-for all shapes S
-    worst_opp;
-    for all rotation R in S
-        for the columns in C
-            placement
-            if valid_placement
-                score = evaluate(board_after)
-                if score>worst_opp
-                    worst_opp= score;
-    shape_val[s]=best_for_opponent;
-choose shapes with lowest shape_val
-return worst 3 fro opp
 
-for each shape:
-    simulate all placements
-    find opponent best placement score
-    record shape value
-
-sort shapes by value (ascending)
-return worst 3
-*/
 int can_place(int *board,int *shape,int sw,int sh,int row,int col){
     for(int i=0;i<sh;i++){
         for(int j=0;j<sw;j++){
@@ -68,18 +47,6 @@ int evaluate_board(int *board){
     return score;
 }
 
-/*
-temp = current game state
-
-takes the board and logics it
-
-for every shape in SHAPE_ARRAY
-    simulate all placements
-    find opponent best placement score
-    record shape value
-
-choose shapes with lowest shape_val
-*/
 void choose_bottom3(int *board,Shape shapes[SHAPE_COUNT],int bot3[3]){
     int values[SHAPE_COUNT];
     int temp[MAX_CELLS];
