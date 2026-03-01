@@ -6,6 +6,10 @@
 #include "hardware/dma.h"
 #include <stdio.h>
 
+#include "buffer.hpp"
+
+// note: SIZE is indicated in buffer.hpp
+
 class sdcard
 {
 public:

@@ -1,17 +1,20 @@
 .program i2s
 .side_set 2
 
-                    ;        /--- LRCLK
-                    ;        |/-- BCLK
-leftloop:           ;        ||
-    out pins, 1       side 0b10
-    jmp x-- leftloop  side 0b11
-    out pins, 1       side 0b00
-    set x, 14         side 0b01
-
-rightloop:
-    out pins, 1       side 0b00
-    jmp x-- rightloop  side 0b01
-    out pins, 1       side 0b10
+.wrap_target
 public entry_point:
-    set x, 14         side 0b11
+    pull block          side 0b11   ; Pull 16-bit mono sample from FIFO
+    mov y, osr          side 0b11   ; Copy it to Y for the second channel
+    set x, 14           side 0b11   ; Prepare to shift 15 bits
+leftloop:
+    out pins, 1         side 0b10
+    jmp x-- leftloop    side 0b11
+    out pins, 1         side 0b00   ; Shift 16th bit
+
+    mov osr, y          side 0b01   ; Reload the sample into OSR for Right channel
+    set x, 14           side 0b01   ; Prepare to shift 15 bits
+rightloop:
+    out pins, 1         side 0b00
+    jmp x-- rightloop   side 0b01
+    out pins, 1         side 0b10   ; Shift 16th bit
+.wrap
