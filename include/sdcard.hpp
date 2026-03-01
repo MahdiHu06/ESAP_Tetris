@@ -40,7 +40,7 @@ public:
     /// @param id register id
     /// @param crc crc bytes
     /// @return
-    bool send_cd_cmd(uint8_t cmd, uint32_t id, uint8_t crc);
+    uint8_t send_cd_cmd(uint8_t cmd, uint32_t id, uint8_t crc);
 
     /// @brief sends data
     /// @param id id of register in sdcard

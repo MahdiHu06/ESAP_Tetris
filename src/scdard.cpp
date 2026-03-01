@@ -3,23 +3,23 @@
 void sdcard::init_spi()
 {
     // enable spi_hw
-    if (spi_init(spi_hw, 400000) != (uint)400000)
-    {
-        printf("Error with spi_init()\n");
-        return;
-    }
+    spi_init(spi_hw, 400000);
 
     // connect gpios
     gpio_set_function(cs, GPIO_FUNC_SIO); // SIO for manual control
     gpio_set_function(miso, GPIO_FUNC_SPI);
+    gpio_pull_up(miso);
     gpio_set_function(mosi, GPIO_FUNC_SPI);
     gpio_set_function(sclk, GPIO_FUNC_SPI);
+
+    spi_set_format(spi_hw, 8, SPI_CPOL_0, SPI_CPHA_0, SPI_MSB_FIRST);
 
     // init cs gpio
     gpio_init(cs);
     gpio_set_dir(cs, GPIO_OUT);
     gpio_put(cs, 1);
 
+    // send 10 dummy bytes
     uint8_t dummy = 0xFF;
     for (int i = 0; i < 10; i++)
     {
@@ -28,6 +28,7 @@ void sdcard::init_spi()
 
     gpio_put(cs, 0);
 
+    // reset
     uint8_t status;
     bool ready = false;
     for (int i = 0; i < 10; i++)
@@ -42,7 +43,9 @@ void sdcard::init_spi()
     if (!ready)
         return;
 
+    // voltage check
     status = send_cd_cmd(8, 0x000001AA, 0x87);
+    printf("CMD8 Status: 0x%02X\n", status);
     if (status == 0x01)
     {
         // Must read 4 bytes of trailing data after CMD8 R1 response
@@ -50,7 +53,8 @@ void sdcard::init_spi()
         spi_read_blocking(spi_hw, 0xFF, trailing, 4);
         if (trailing[3] != 0xAA)
         {
-            printf("possible voltage mismatch\n");
+            printf("Pattern mismatch! Expected 0xAA, got 0x%02X 0x%02X 0x%02X 0x%02X\n",
+                   trailing[0], trailing[1], trailing[2], trailing[3]);
             return;
         }
     }
@@ -102,7 +106,7 @@ void sdcard::reset()
     gpio_put(cs, 1);
 }
 
-bool sdcard::send_cd_cmd(uint8_t cmd, uint32_t id, uint8_t crc)
+uint8_t sdcard::send_cd_cmd(uint8_t cmd, uint32_t id, uint8_t crc)
 {
     // command frame
     uint8_t frame[6];
@@ -133,13 +137,7 @@ bool sdcard::send_cd_cmd(uint8_t cmd, uint32_t id, uint8_t crc)
             break;
     }
 
-    if (result != 0x00)
-    {
-        printf("send_cd_cmd error: result\n");
-        return false;
-    }
-
-    return true;
+    return result;
 }
 
 bool sdcard::write_sd(uint32_t id, uint8_t *data)
@@ -147,7 +145,7 @@ bool sdcard::write_sd(uint32_t id, uint8_t *data)
     gpio_put(cs, 0);
 
     // send CMD24 (write block)
-    if (!send_cd_cmd(24, id, 0xFF))
+    if (send_cd_cmd(24, id, 0xFF) != 0x00)
     {
         gpio_put(cs, 1);
         printf("write_sd error: send cmd\n");
@@ -164,22 +162,39 @@ bool sdcard::write_sd(uint32_t id, uint8_t *data)
     }
 
     // send data block
-    if (spi_write_blocking(spi_hw, data, 512) != 512)
-    {
-        gpio_put(cs, 1);
-        printf("write_sd error: data\n");
-        return false;
-    }
+    spi_write_blocking(spi_hw, data, 512);
 
     // send 2 byte crc
     uint8_t dummy_crc[2] = {0xFF, 0xFF};
     spi_write_blocking(spi_hw, dummy_crc, 2);
 
-    // wait for sd card to finish writing
+    // poll for the data response token
+    uint8_t response = 0xFF;
+    // The card can take a few bytes to respond. Loop until we get a non-FF byte.
+    for (int i = 0; i < 64; i++)
+    {
+        spi_read_blocking(spi_hw, 0xFF, &response, 1);
+        if (response != 0xFF)
+            break;
+    }
+
+    // Now check if it's 0x05 (Accepted)
+    // Mask: 0x1F (00011111) checks the "0sss1" part
+    if ((response & 0x1F) != 0x05)
+    {
+        gpio_put(cs, 1);
+        printf("write_sd error: data rejected! Token: 0x%02X\n", response);
+        return false;
+    }
+
+    // wait for sd card to finish writing (MISO stays low / 0x00 while busy)
+    uint32_t timeout = 20000;
     uint8_t busy = 0x00;
-    while (busy == 0x00)
+    while (timeout--)
     {
         spi_read_blocking(spi_hw, 0xFF, &busy, 1);
+        if (busy == 0xFF)
+            break;
     }
 
     gpio_put(cs, 1);
@@ -192,9 +207,11 @@ bool sdcard::read_sd(uint32_t id, uint8_t *buffer)
     gpio_put(cs, 0);
 
     // send CMD17 (read single block)
-    if (!send_cd_cmd(17, id, 0xFF))
+    if (send_cd_cmd(17, id, 0xFF) != 0x00)
     {
         gpio_put(cs, 1);
+        uint8_t final_clock = 0xFF;
+        spi_write_blocking(spi_hw, &final_clock, 1); // Added tail clock
         printf("read_sd error: send cmd\n");
         return false;
     }
@@ -204,34 +221,40 @@ bool sdcard::read_sd(uint32_t id, uint8_t *buffer)
     for (int i = 0; i < 10000; i++)
     {
         spi_read_blocking(spi_hw, 0xFF, &token, 1);
+        if (token == 0xFE)
+            break; // Found start of data
+
         if (token != 0xFF)
-            break;
+        {
+            printf("Error token: 0x%02X\n", token);
+            gpio_put(cs, 1);
+            uint8_t final_clock = 0xFF;
+            spi_write_blocking(spi_hw, &final_clock, 1); // Added tail clock
+            return false;
+        }
     }
+
     if (token != 0xFE)
     {
         gpio_put(cs, 1);
-        printf("read_sd error: data token\n");
+        uint8_t final_clock = 0xFF;
+        spi_write_blocking(spi_hw, &final_clock, 1); // Added tail clock
+        printf("read_sd error: data token timeout\n");
         return false;
     }
 
     // read data block
-    if (spi_read_blocking(spi_hw, 0xFF, buffer, 512) != 512)
-    {
-        gpio_put(cs, 1);
-        printf("read_sd error: data\n");
-        return false;
-    }
+    spi_read_blocking(spi_hw, 0xFF, buffer, 512);
 
     // read and discard 2 byte crc
     uint8_t crc[2];
-    if (spi_read_blocking(spi_hw, 0xFF, crc, 2) != 2)
-    {
-        gpio_put(cs, 1);
-        printf("read_sd error: crc\n");
-        return false;
-    }
+    spi_read_blocking(spi_hw, 0xFF, crc, 2);
 
     gpio_put(cs, 1);
+
+    // THE MISSING LINK: 8 extra clocks after CS goes high!
+    uint8_t final_clock = 0xFF;
+    spi_write_blocking(spi_hw, &final_clock, 1);
 
     return true;
 }
@@ -278,24 +301,14 @@ bool sdcard::read_sd_dma(uint32_t id, uint8_t *buffer)
 
     // Poll for data token
     uint8_t token = 0xFF;
-    for (int i = 0; i < 10000; i++)
+    while (token != 0xFE)
     {
         spi_read_blocking(spi_hw, 0xFF, &token, 1);
-        if (token != 0xFF)
-            break;
-    }
-    if (token != 0xFE)
-    {
-        gpio_put(cs, 1);
-        printf("read_sd error: data token\n");
-        return false;
     }
 
     // dma read
-    dma_channel_set_trans_count(0, 512, false);
-    dma_channel_set_trans_count(1, 512, false);
-    dma_channel_start(0);
-    dma_channel_start(1);
+    dma_channel_set_write_addr(1, buffer, false);
+    dma_channel_set_trans_count(1, 512, true);
     dma_channel_wait_for_finish_blocking(1);
 
     // read and discard 2 byte crc
