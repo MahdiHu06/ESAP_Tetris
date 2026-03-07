@@ -13,28 +13,31 @@
 // --- //
 
 #define i2s_wrap_target 0
-#define i2s_wrap 7
+#define i2s_wrap 10
 #define i2s_pio_version 0
 
-#define i2s_offset_entry_point 7u
+#define i2s_offset_entry_point 0u
 
 static const uint16_t i2s_program_instructions[] = {
             //     .wrap_target
-    0x7001, //  0: out    pins, 1         side 2
-    0x1840, //  1: jmp    x--, 0          side 3
-    0x6001, //  2: out    pins, 1         side 0
-    0xe82e, //  3: set    x, 14           side 1
-    0x6001, //  4: out    pins, 1         side 0
-    0x0844, //  5: jmp    x--, 4          side 1
-    0x7001, //  6: out    pins, 1         side 2
-    0xf82e, //  7: set    x, 14           side 3
+    0x98a0, //  0: pull   block           side 3
+    0xb847, //  1: mov    y, osr          side 3
+    0xf82e, //  2: set    x, 14           side 3
+    0x7001, //  3: out    pins, 1         side 2
+    0x1843, //  4: jmp    x--, 3          side 3
+    0x6001, //  5: out    pins, 1         side 0
+    0xa8e2, //  6: mov    osr, y          side 1
+    0xe82e, //  7: set    x, 14           side 1
+    0x6001, //  8: out    pins, 1         side 0
+    0x0848, //  9: jmp    x--, 8          side 1
+    0x7001, // 10: out    pins, 1         side 2
             //     .wrap
 };
 
 #if !PICO_NO_HARDWARE
 static const struct pio_program i2s_program = {
     .instructions = i2s_program_instructions,
-    .length = 8,
+    .length = 11,
     .origin = -1,
     .pio_version = i2s_pio_version,
 #if PICO_PIO_VERSION > 0

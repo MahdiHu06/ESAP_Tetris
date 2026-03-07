@@ -1,4 +1,4 @@
-#include "i2s.h"
+#include "i2s.hpp"
 
 void i2s_driver::init_pio()
 {
@@ -34,14 +34,21 @@ void i2s_driver::init_pio()
 
 void i2s_driver::init_dma()
 {
+    // channel to restart dma_chan
+    int dma_chain_chan = dma_claim_unused_channel(true);
+    // dma_chan
     dma_chan = dma_claim_unused_channel(true);
     dma_channel_config c = dma_channel_get_default_config(dma_chan);
 
-    channel_config_set_transfer_data_size(&c, DMA_SIZE_32);
+    // 16 bit transfers for 16 bit audio format
+    channel_config_set_transfer_data_size(&c, DMA_SIZE_16);
     channel_config_set_read_increment(&c, true);
     channel_config_set_write_increment(&c, false);
 
     channel_config_set_dreq(&c, pio_get_dreq(pio, sm, true));
+
+    // start dma_chain channel to restart this channel
+    channel_config_set_chain_to(&c, dma_chain_chan);
 
     dma_channel_configure(
         dma_chan,
@@ -50,6 +57,26 @@ void i2s_driver::init_dma()
         data_buffer,
         SIZE,
         false);
+
+    // config restart channel
+    dma_channel_config c_b = dma_channel_get_default_config(dma_chain_chan);
+    channel_config_set_transfer_data_size(&c_b, DMA_SIZE_32);
+    channel_config_set_read_increment(&c_b, false);
+    channel_config_set_write_increment(&c_b, false);
+
+    // Chain back to Channel A
+    channel_config_set_chain_to(&c_b, dma_chan);
+
+    static uint16_t *buffer_ptr = data_buffer;
+
+    dma_channel_configure(
+        dma_chain_chan, &c_b,
+        &dma_hw->ch[dma_chan].al3_read_addr_trig, // this address is read_addr + trigger
+        &buffer_ptr,
+        1,
+        false);
+
+    dma_hw->ch[dma_chan].ctrl_trig |= 1;
 
     printf("successful dma init\n");
 }

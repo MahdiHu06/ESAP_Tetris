@@ -4,6 +4,7 @@
 #include "hardware/dma.h"
 #include <string.h>
 #include <stdio.h>
+#include <math.h>
 
 #include "buffer.hpp"
 
@@ -30,7 +31,7 @@ typedef struct
 class i2s_driver
 {
 public:
-    i2s_driver(PIO in_pio, uint in_sm, uint in_offset, uint in_data_pin, uint in_sck_pin, uint8_t buffer[SIZE + 44])
+    i2s_driver(PIO in_pio, uint in_sm, uint in_offset, uint in_data_pin, uint in_sck_pin, uint16_t buffer[SIZE / 2 + 22])
     {
         pio = in_pio;
         sm = in_sm;
@@ -38,7 +39,7 @@ public:
         data_pin = in_data_pin;
         sck_pin = in_sck_pin;
 
-        memcpy(data_buffer, &buffer[44], SIZE);
+        memcpy(data_buffer, &buffer[22], SIZE);
     };
 
     PIO pio = 0;
@@ -49,7 +50,7 @@ public:
 
     int dma_chan;
 
-    uint8_t data_buffer[SIZE];
+    uint16_t data_buffer[SIZE / 2];
 
     /// @brief initializes pio and clock divider
     void init_pio();

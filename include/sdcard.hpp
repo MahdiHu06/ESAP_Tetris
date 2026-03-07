@@ -50,29 +50,29 @@ public:
     /// @param id id of register in sdcard
     /// @param data data in register
     /// @return true if success, false if error
-    bool write_sd(uint32_t id, uint8_t *data);
+    bool write_sd(uint32_t id, uint16_t *data);
 
     /// @brief receives into buffer
     /// @param id id of register in sdcard
     /// @param buffer buffer in which data is stored
     /// @return true if success, false if error
-    bool read_sd(uint32_t id, uint8_t *buffer);
+    bool read_sd(uint32_t id, uint16_t *buffer);
 
     // TODO
     /// @brief gets and configures DMA channels
-    void init_dma(uint8_t *in_buffer, uint8_t *out_buffer);
+    void init_dma(uint16_t *in_buffer, uint16_t *out_buffer);
 
     /// @brief reads from sd card using dma
     /// @param id
     /// @param buffer
     /// @return true if success, false if error
-    bool read_sd_dma(uint32_t id, uint8_t *buffer);
+    bool read_sd_dma(uint32_t id, uint16_t *buffer);
 
     /// @brief writes to sd card using dma
     /// @param id
     /// @param buffer
     /// @return true if success, false if error
-    bool write_sd_dma(uint32_t id, uint8_t *buffer);
+    bool write_sd_dma(uint32_t id, uint16_t *buffer);
 
 private:
 };

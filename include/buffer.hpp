@@ -17,8 +17,9 @@ class buffer
 public:
     buffer();
 
-    uint8_t in_buffer[SIZE + 44]; // 44 for header
-    uint8_t out_buffer[SIZE + 44];
+    // 16 bits for 16bit audio format
+    uint16_t in_buffer[SIZE / 2 + 22]; // 44 = 22 uint16 for header
+    uint16_t out_buffer[SIZE / 2 + 22];
 
 private:
 };
