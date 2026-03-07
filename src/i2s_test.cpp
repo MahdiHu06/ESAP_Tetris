@@ -7,26 +7,26 @@
 
 #define REG_ADDR
 
-extern "C" int main()
-{
-    stdio_init_all();
+// extern "C" int main()
+// {
+//     stdio_init_all();
 
-    uint16_t audio[SIZE / 2 + 22];
+//     uint16_t audio[SIZE / 2 + 22];
 
-    sdcard sdinst0(SPI_CS, SPI_MOSI, SPI_MISO, SPI_SCK, BAUDRATE, SPI_HW);
+//     sdcard sdinst0(SPI_CS, SPI_MOSI, SPI_MISO, SPI_SCK, BAUDRATE, SPI_HW);
 
-    if (sdinst0.read_sd(AUDIO_REG, audio) != true)
-    {
-        printf("read sd error\n");
-    }
+//     if (sdinst0.read_sd(AUDIO_REG, audio) != true)
+//     {
+//         printf("read sd error\n");
+//     }
 
-    i2s_driver i2s(0, 0, 0, PIO_DATA, PIO_SCK, audio);
-    i2s.init_pio();
-    i2s.init_dma();
+//     i2s_driver i2s(0, 0, 0, PIO_DATA, PIO_SCK, audio);
+//     i2s.init_pio();
+//     i2s.init_dma();
 
-    for (;;)
-    {
-    }
+//     for (;;)
+//     {
+//     }
 
-    return 0;
-}
+//     return 0;
+// }
