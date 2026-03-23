@@ -1,7 +1,7 @@
 #ifndef PIN_CONFIG_H
 #define PIN_CONFIG_H
 
-#define SPI_PORT spi0
+#define SPI_PORT spi1
 #define PIN_MISO 16
 #define PIN_CS   17
 #define PIN_SCK  18
