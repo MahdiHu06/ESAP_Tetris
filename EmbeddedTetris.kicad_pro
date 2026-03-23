@@ -412,6 +412,14 @@
       "version": 1
     },
     "net_format_name": "",
+    "ngspice": {
+      "fix_include_paths": true,
+      "meta": {
+        "version": 0
+      },
+      "model_mode": 4,
+      "workbook_filename": ""
+    },
     "page_layout_descr_file": "",
     "plot_directory": "",
     "space_save_all_events": true,
@@ -428,10 +436,6 @@
     [
       "def5148f-5700-4be2-80e7-ff3187b5717c",
       "Root"
-    ],
-    [
-      "bfd8261a-40b3-41c6-b30a-1fc0a59ef880",
-      "speaker"
     ]
   ],
   "text_variables": {}
