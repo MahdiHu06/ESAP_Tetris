@@ -3900,8 +3900,8 @@
 		(uuid 2c7908a9-185d-43a1-a2a5-974f3ba87b94)
 	)
 	(rectangle
-		(start 233.68 48.26)
-		(end 271.78 67.31)
+		(start 133.35 45.72)
+		(end 171.45 64.77)
 		(stroke
 			(width 0)
 			(type dash)
@@ -3912,8 +3912,8 @@
 		(uuid 33444bfa-f837-4c19-a27a-43b7053b881b)
 	)
 	(rectangle
-		(start 144.78 49.53)
-		(end 180.34 67.31)
+		(start 90.17 45.72)
+		(end 125.73 63.5)
 		(stroke
 			(width 0)
 			(type dash)
@@ -3924,8 +3924,8 @@
 		(uuid 50d3cc99-034b-4cec-801e-598c4c45dbc0)
 	)
 	(rectangle
-		(start 50.8 105.41)
-		(end 71.12 121.92)
+		(start 50.8 101.6)
+		(end 72.39 120.65)
 		(stroke
 			(width 0)
 			(type dash)
@@ -3936,8 +3936,8 @@
 		(uuid 56d81a0c-4e69-46af-88da-397bc65bc77b)
 	)
 	(rectangle
-		(start 27.94 125.73)
-		(end 48.26 142.24)
+		(start 27.94 123.19)
+		(end 49.53 142.24)
 		(stroke
 			(width 0)
 			(type dash)
@@ -3960,8 +3960,8 @@
 		(uuid 6febc2a4-4d77-4250-996d-d26f4cdeb23c)
 	)
 	(rectangle
-		(start 27.94 105.41)
-		(end 48.26 121.92)
+		(start 27.94 101.6)
+		(end 49.53 120.65)
 		(stroke
 			(width 0)
 			(type dash)
@@ -3970,6 +3970,18 @@
 			(type none)
 		)
 		(uuid 6ff36253-916f-4327-8c7b-dd69477826dc)
+	)
+	(rectangle
+		(start 187.96 25.4)
+		(end 273.05 74.93)
+		(stroke
+			(width 0)
+			(type dash)
+		)
+		(fill
+			(type none)
+		)
+		(uuid 73e7b7ac-b77b-423c-8d5f-7a71b92a8708)
 	)
 	(rectangle
 		(start 48.26 45.72)
@@ -3984,8 +3996,8 @@
 		(uuid 85ea59bc-0fe0-420c-aafb-96c6d124e37e)
 	)
 	(rectangle
-		(start 97.79 49.53)
-		(end 133.35 67.31)
+		(start 49.53 20.32)
+		(end 85.09 38.1)
 		(stroke
 			(width 0)
 			(type dash)
@@ -3996,8 +4008,8 @@
 		(uuid 89aa19fa-15cc-425d-aacb-06fb919f3d31)
 	)
 	(rectangle
-		(start 50.8 125.73)
-		(end 71.12 142.24)
+		(start 50.8 123.19)
+		(end 72.39 142.24)
 		(stroke
 			(width 0)
 			(type dash)
@@ -4020,8 +4032,8 @@
 		(uuid 8df4212c-c548-4697-b6f2-4ef59f182d34)
 	)
 	(rectangle
-		(start 190.5 48.26)
-		(end 228.6 67.31)
+		(start 133.35 19.05)
+		(end 171.45 38.1)
 		(stroke
 			(width 0)
 			(type dash)
@@ -4032,8 +4044,8 @@
 		(uuid 93a31d1b-137d-4620-93da-03ffcec8473e)
 	)
 	(rectangle
-		(start 50.8 83.82)
-		(end 71.12 100.33)
+		(start 50.8 80.01)
+		(end 72.39 99.06)
 		(stroke
 			(width 0)
 			(type dash)
@@ -4045,7 +4057,7 @@
 	)
 	(rectangle
 		(start 91.44 149.86)
-		(end 168.91 191.77)
+		(end 171.45 191.77)
 		(stroke
 			(width 0)
 			(type dash)
@@ -4056,8 +4068,8 @@
 		(uuid e600d91c-3f59-43c2-9307-376f1e626ea8)
 	)
 	(rectangle
-		(start 27.94 83.82)
-		(end 48.26 100.33)
+		(start 27.94 80.01)
+		(end 49.53 99.06)
 		(stroke
 			(width 0)
 			(type dash)
@@ -4077,6 +4089,16 @@
 		)
 		(uuid "00987e98-4b4e-45d9-b5aa-867377db5737")
 	)
+	(text "RPROG limits charging current to 0.5A"
+		(exclude_from_sim no)
+		(at 202.438 138.43 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "10796209-3589-4f52-a229-0f7aecb9f326")
+	)
 	(text "Multiplayer Status"
 		(exclude_from_sim no)
 		(at 36.576 44.45 0)
@@ -4089,7 +4111,7 @@
 	)
 	(text "Left"
 		(exclude_from_sim no)
-		(at 29.718 83.058 0)
+		(at 29.718 79.248 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -4099,7 +4121,7 @@
 	)
 	(text "Stop"
 		(exclude_from_sim no)
-		(at 52.832 124.968 0)
+		(at 52.832 122.428 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -4109,7 +4131,7 @@
 	)
 	(text "Down"
 		(exclude_from_sim no)
-		(at 30.48 104.648 0)
+		(at 30.48 100.838 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -4119,7 +4141,7 @@
 	)
 	(text "SD Card Socket"
 		(exclude_from_sim no)
-		(at 152.4 48.514 0)
+		(at 97.79 44.704 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -4129,7 +4151,7 @@
 	)
 	(text "DAC + Amplifier"
 		(exclude_from_sim no)
-		(at 197.866 47.244 0)
+		(at 140.716 18.034 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -4157,6 +4179,26 @@
 		)
 		(uuid "636e9ea7-01fe-42dd-923a-45a48ff692c0")
 	)
+	(text "Mystery???? \nDUN DUN DUNNNN"
+		(exclude_from_sim no)
+		(at 196.85 22.606 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "6e9b6b5c-aadc-4ffe-8adf-686fec6163a4")
+	)
+	(text "R13 and R14 provide feedback for 4.92V output"
+		(exclude_from_sim no)
+		(at 132.08 194.056 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "73fa8091-afe0-48dc-80d0-5032dec6d5ba")
+	)
 	(text "3.7V to 5V Boost"
 		(exclude_from_sim no)
 		(at 100.33 148.082 0)
@@ -4169,7 +4211,7 @@
 	)
 	(text "Potentiometer"
 		(exclude_from_sim no)
-		(at 104.902 48.514 0)
+		(at 56.642 19.304 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -4179,7 +4221,7 @@
 	)
 	(text "Rotate"
 		(exclude_from_sim no)
-		(at 53.848 104.648 0)
+		(at 53.848 100.838 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -4199,7 +4241,7 @@
 	)
 	(text "Speaker Pads"
 		(exclude_from_sim no)
-		(at 240.538 46.736 0)
+		(at 140.208 44.196 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -4207,15 +4249,35 @@
 		)
 		(uuid "b6d0d2b9-0567-42a0-bb96-c94d966c97e4")
 	)
+	(text "Pin1 = 3.3V\nPin2 = Output\nPin3 = GND"
+		(exclude_from_sim no)
+		(at 40.64 29.718 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "cc93a7e4-fa89-4fd9-a0e1-5ac60ee9a25c")
+	)
 	(text "Right"
 		(exclude_from_sim no)
-		(at 53.086 83.058 0)
+		(at 53.086 79.248 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 		)
 		(uuid "cee4f289-e921-46cd-9b9b-9d95310f6cc3")
+	)
+	(text "On/off switch"
+		(exclude_from_sim no)
+		(at 155.956 176.276 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "dbed772d-14f8-417e-acdb-21bb310da04e")
 	)
 	(text "Display Socket"
 		(exclude_from_sim no)
@@ -4239,7 +4301,7 @@
 	)
 	(text "Start"
 		(exclude_from_sim no)
-		(at 30.226 124.968 0)
+		(at 30.226 122.428 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -4833,12 +4895,12 @@
 		(uuid "0dcd5eb6-2f62-40e9-ab65-52398accc8be")
 	)
 	(label "GPIO32"
-		(at 39.37 114.3 0)
+		(at 39.37 111.76 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify right bottom)
 		)
 		(uuid "0f02c954-72d6-4f2f-b265-dc30cb44d9b6")
 	)
@@ -4853,7 +4915,7 @@
 		(uuid "12e10381-e9aa-4fb7-84d1-1b78e2ffa70e")
 	)
 	(label "SPEAKER"
-		(at 203.2 63.5 180)
+		(at 146.05 34.29 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -4904,7 +4966,7 @@
 		(uuid "2184a807-d71c-4cbe-b085-b6030d736757")
 	)
 	(label "3.3V"
-		(at 102.87 59.69 180)
+		(at 54.61 30.48 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -4985,7 +5047,7 @@
 		(uuid "384182d9-e709-421c-b132-b4e838b96511")
 	)
 	(label "GPIO19"
-		(at 153.67 57.15 180)
+		(at 99.06 53.34 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -4995,17 +5057,17 @@
 		(uuid "39ceea48-cd39-4f96-8a4a-3c69a8853543")
 	)
 	(label "GPIO15"
-		(at 62.23 134.62 0)
+		(at 62.23 133.35 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify right bottom)
 		)
 		(uuid "3e222e21-f937-42c4-bc5b-c1fa0d9b4d35")
 	)
 	(label "GPIO13"
-		(at 153.67 64.77 180)
+		(at 99.06 60.96 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -5025,7 +5087,7 @@
 		(uuid "44850c01-63ed-418b-8f3e-be682c658dfe")
 	)
 	(label "GPIO21"
-		(at 203.2 58.42 180)
+		(at 146.05 29.21 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -5035,12 +5097,12 @@
 		(uuid "46cd1701-a8db-4054-8444-7f9cb607ba1b")
 	)
 	(label "GPIO14"
-		(at 62.23 93.98 0)
+		(at 62.23 90.17 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify right bottom)
 		)
 		(uuid "4c506949-2dfe-4c04-aa46-0767bf459c57")
 	)
@@ -5064,6 +5126,26 @@
 		)
 		(uuid "4f6f8b4c-3ec1-42e4-bfd8-2667ebc92643")
 	)
+	(label "VIN"
+		(at 62.23 104.14 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "50ffecd8-0a98-4854-b990-b0eabbaa8e7b")
+	)
+	(label "VIN"
+		(at 39.37 125.73 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "516a9cb1-84c0-4e12-a20b-7ff9cc95f730")
+	)
 	(label "GPIO2"
 		(at 71.12 181.61 0)
 		(effects
@@ -5075,7 +5157,7 @@
 		(uuid "52d20632-46a4-4125-9039-d7e1b0b96d56")
 	)
 	(label "VIN"
-		(at 203.2 50.8 180)
+		(at 146.05 21.59 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -5116,7 +5198,7 @@
 		(uuid "5f31e69e-71a1-4bba-9ed4-220f6fdbd9e5")
 	)
 	(label "GPIO22"
-		(at 203.2 55.88 180)
+		(at 146.05 26.67 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -5166,7 +5248,7 @@
 		(uuid "6cfced10-9fd3-4c3c-9a22-2e6f8a0d4a60")
 	)
 	(label "VIN"
-		(at 158.75 163.83 0)
+		(at 162.56 160.02 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -5184,6 +5266,16 @@
 			(justify right bottom)
 		)
 		(uuid "6dc8add3-193f-4b74-9012-13b17fd2938d")
+	)
+	(label "VIN"
+		(at 62.23 125.73 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "71b59a96-1760-4474-baf6-a56f44b90413")
 	)
 	(label "GPIO26"
 		(at 36.83 173.99 180)
@@ -5206,7 +5298,7 @@
 		(uuid "7bfef49a-f6c9-47c0-bea2-dc0353295d1d")
 	)
 	(label "VIN"
-		(at 153.67 54.61 180)
+		(at 99.06 50.8 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -5226,17 +5318,17 @@
 		(uuid "7f13c0ef-16c8-4655-b2a0-8a3bb2783e30")
 	)
 	(label "GPIO33"
-		(at 39.37 134.62 0)
+		(at 39.37 133.35 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify right bottom)
 		)
 		(uuid "7f3fe643-fbbc-4b79-b973-ce424514d23a")
 	)
 	(label "GPIO23"
-		(at 153.67 59.69 180)
+		(at 99.06 55.88 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -5244,6 +5336,26 @@
 			(justify right bottom)
 		)
 		(uuid "86b60cb7-8870-4a7c-af25-bc613ed653e8")
+	)
+	(label "VIN"
+		(at 62.23 82.55 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "88781c45-cb94-461c-b6ad-0a388f174833")
+	)
+	(label "VIN"
+		(at 39.37 82.55 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "891fc2cc-3e8b-44cc-b417-96d20968f8aa")
 	)
 	(label "GPIO34"
 		(at 36.83 161.29 180)
@@ -5285,7 +5397,7 @@
 		)
 		(uuid "8c88145b-ef36-4a4d-8a3d-d8894b09830a")
 	)
-	(label "GPIO5"
+	(label "GPIO15"
 		(at 60.96 63.5 180)
 		(effects
 			(font
@@ -5326,7 +5438,7 @@
 		(uuid "9c0cbe69-0fad-49a0-b7cf-235343df3563")
 	)
 	(label "LCD_BRIGHT"
-		(at 114.3 59.69 180)
+		(at 66.04 30.48 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -5347,7 +5459,7 @@
 		(uuid "ac8dd693-601c-4b43-a4c2-8bfd157bf83e")
 	)
 	(label "GPIO18"
-		(at 153.67 62.23 180)
+		(at 99.06 58.42 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -5397,6 +5509,16 @@
 		)
 		(uuid "d188b923-7b58-46e2-b845-b0b0aa3da204")
 	)
+	(label "VIN"
+		(at 39.37 104.14 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "d52dd55b-45d9-44c7-921c-cd465f6a578e")
+	)
 	(label "GPIO17"
 		(at 71.12 173.99 0)
 		(effects
@@ -5429,7 +5551,7 @@
 		(uuid "e6fc9539-6df2-41e6-b91d-44d15ceb33b2")
 	)
 	(label "SPEAKER"
-		(at 243.84 58.42 180)
+		(at 143.51 55.88 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -5449,12 +5571,12 @@
 		(uuid "f0066bc3-a671-4adb-9c8b-237c632678b8")
 	)
 	(label "GPIO27"
-		(at 39.37 93.98 0)
+		(at 39.37 90.17 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify right bottom)
 		)
 		(uuid "f2a83572-f8e8-4b6b-88e7-a536d2dd0718")
 	)
@@ -5469,45 +5591,44 @@
 		(uuid "f51cbcc3-abdc-48f1-b8c2-591d7e599528")
 	)
 	(label "GPIO35"
-		(at 62.23 114.3 0)
+		(at 62.23 111.76 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify right bottom)
 		)
 		(uuid "f7f8e4cf-9213-45ea-8d20-dde05231c72c")
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 158.75 163.83 180)
+		(at 162.56 160.02 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "018b560f-0c80-4f38-9282-9ed4b2c2c979")
 		(property "Reference" "TP19"
-			(at 161.29 165.8619 0)
+			(at 161.544 151.892 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify right)
+				(justify left)
 			)
 		)
 		(property "Value" "TestPoint"
-			(at 161.29 168.4019 0)
+			(at 161.544 154.432 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify right)
+				(justify left)
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D2.0mm"
-			(at 153.67 163.83 0)
+			(at 167.64 160.02 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5516,7 +5637,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 153.67 163.83 0)
+			(at 167.64 160.02 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5525,7 +5646,7 @@
 			)
 		)
 		(property "Description" "test point"
-			(at 158.75 163.83 0)
+			(at 162.56 160.02 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5540,6 +5661,76 @@
 			(project "gamegirl"
 				(path "/2da4d3cb-b31d-479b-9839-63253abe201e"
 					(reference "TP19")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R_US")
+		(at 39.37 129.54 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "05267416-b862-497b-80d5-6d7185236e3a")
+		(property "Reference" "R11"
+			(at 41.91 128.2699 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "1k"
+			(at 41.91 130.8099 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 40.386 129.794 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 39.37 129.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor, US symbol"
+			(at 39.37 129.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "b3ac479a-d0f6-43a8-87f3-fe93348d307d")
+		)
+		(pin "1"
+			(uuid "2cd9d37a-af5b-4c9d-ac8c-aafa99c450f5")
+		)
+		(instances
+			(project "gamegirl"
+				(path "/2da4d3cb-b31d-479b-9839-63253abe201e"
+					(reference "R11")
 					(unit 1)
 				)
 			)
@@ -5681,7 +5872,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 53.34 134.62 0)
+		(at 53.34 132.08 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -5689,7 +5880,7 @@
 		(dnp no)
 		(uuid "0fcd31ea-ae76-4f1d-9d6f-6b42d851b7e8")
 		(property "Reference" "TP11"
-			(at 52.578 127 0)
+			(at 52.578 124.46 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5698,7 +5889,7 @@
 			)
 		)
 		(property "Value" "TestPoint"
-			(at 52.578 129.54 0)
+			(at 52.578 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5707,7 +5898,7 @@
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D2.0mm"
-			(at 58.42 134.62 0)
+			(at 58.42 132.08 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5716,7 +5907,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 58.42 134.62 0)
+			(at 58.42 132.08 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5725,7 +5916,7 @@
 			)
 		)
 		(property "Description" "test point"
-			(at 53.34 134.62 0)
+			(at 53.34 132.08 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5881,7 +6072,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 39.37 114.3 0)
+		(at 39.37 111.76 180)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -5889,7 +6080,7 @@
 		(dnp no)
 		(uuid "1890e695-93c2-42f3-8ae6-cec53fa27e29")
 		(property "Reference" "TP6"
-			(at 38.608 106.68 0)
+			(at 46.99 119.38 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5898,7 +6089,7 @@
 			)
 		)
 		(property "Value" "TestPoint"
-			(at 38.608 109.22 0)
+			(at 46.99 116.84 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5907,7 +6098,7 @@
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D2.0mm"
-			(at 44.45 114.3 0)
+			(at 34.29 111.76 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5916,7 +6107,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 44.45 114.3 0)
+			(at 34.29 111.76 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5925,7 +6116,7 @@
 			)
 		)
 		(property "Description" "test point"
-			(at 39.37 114.3 0)
+			(at 39.37 111.76 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6499,7 +6690,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 102.87 59.69 0)
+		(at 54.61 30.48 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -6507,7 +6698,7 @@
 		(dnp no)
 		(uuid "327f2609-9d36-4f93-8186-a9cbf3b07a74")
 		(property "Reference" "TP13"
-			(at 102.108 52.07 0)
+			(at 53.848 22.86 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6516,7 +6707,7 @@
 			)
 		)
 		(property "Value" "TestPoint"
-			(at 102.108 54.61 0)
+			(at 53.848 25.4 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6525,7 +6716,7 @@
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D2.0mm"
-			(at 107.95 59.69 0)
+			(at 59.69 30.48 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6534,7 +6725,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 107.95 59.69 0)
+			(at 59.69 30.48 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6543,7 +6734,7 @@
 			)
 		)
 		(property "Description" "test point"
-			(at 102.87 59.69 0)
+			(at 54.61 30.48 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6565,7 +6756,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 30.48 93.98 0)
+		(at 30.48 90.17 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -6573,7 +6764,7 @@
 		(dnp no)
 		(uuid "341aca4a-ef79-4d6f-b00f-c00cd8277b2e")
 		(property "Reference" "TP2"
-			(at 29.718 86.36 0)
+			(at 29.718 82.55 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6582,7 +6773,7 @@
 			)
 		)
 		(property "Value" "TestPoint"
-			(at 29.718 88.9 0)
+			(at 29.718 85.09 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6591,7 +6782,7 @@
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D2.0mm"
-			(at 35.56 93.98 0)
+			(at 35.56 90.17 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6600,7 +6791,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 35.56 93.98 0)
+			(at 35.56 90.17 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6609,7 +6800,7 @@
 			)
 		)
 		(property "Description" "test point"
-			(at 30.48 93.98 0)
+			(at 30.48 90.17 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6630,8 +6821,78 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:R_US")
+		(at 62.23 86.36 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "3742e954-4c3d-4be9-9540-9e5c8ce88530")
+		(property "Reference" "R2"
+			(at 64.77 85.0899 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "1k"
+			(at 64.77 87.6299 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 63.246 86.614 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 62.23 86.36 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor, US symbol"
+			(at 62.23 86.36 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "d2b2d5b5-fb09-4964-9071-0df18f5e6965")
+		)
+		(pin "1"
+			(uuid "48c8ed7d-a4a4-427b-a125-d459592762b9")
+		)
+		(instances
+			(project "gamegirl"
+				(path "/2da4d3cb-b31d-479b-9839-63253abe201e"
+					(reference "R2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:GND")
-		(at 30.48 114.3 0)
+		(at 30.48 110.49 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -6640,7 +6901,7 @@
 		(fields_autoplaced yes)
 		(uuid "38f98739-5114-476d-9f03-e936c2ec2d9e")
 		(property "Reference" "#PWR014"
-			(at 30.48 120.65 0)
+			(at 30.48 116.84 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6649,7 +6910,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 30.48 119.38 0)
+			(at 30.48 115.57 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6657,7 +6918,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 30.48 114.3 0)
+			(at 30.48 110.49 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6666,7 +6927,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 30.48 114.3 0)
+			(at 30.48 110.49 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6675,7 +6936,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 30.48 114.3 0)
+			(at 30.48 110.49 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6775,7 +7036,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 124.46 59.69 0)
+		(at 76.2 30.48 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -6784,7 +7045,7 @@
 		(fields_autoplaced yes)
 		(uuid "404551e1-541c-45a9-b8f8-6429909db24c")
 		(property "Reference" "#PWR019"
-			(at 124.46 66.04 0)
+			(at 76.2 36.83 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6793,7 +7054,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 124.46 64.77 0)
+			(at 76.2 35.56 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6801,7 +7062,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 124.46 59.69 0)
+			(at 76.2 30.48 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6810,7 +7071,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 124.46 59.69 0)
+			(at 76.2 30.48 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6819,7 +7080,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 124.46 59.69 0)
+			(at 76.2 30.48 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7073,7 +7334,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 62.23 134.62 0)
+		(at 62.23 133.35 180)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -7081,7 +7342,7 @@
 		(dnp no)
 		(uuid "44b91e21-65ac-4e09-a907-ff03f8388150")
 		(property "Reference" "TP12"
-			(at 61.468 127 0)
+			(at 69.85 141.224 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7090,7 +7351,7 @@
 			)
 		)
 		(property "Value" "TestPoint"
-			(at 61.468 129.54 0)
+			(at 69.85 138.684 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7099,7 +7360,7 @@
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D2.0mm"
-			(at 67.31 134.62 0)
+			(at 57.15 133.35 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7108,7 +7369,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 67.31 134.62 0)
+			(at 57.15 133.35 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7117,7 +7378,7 @@
 			)
 		)
 		(property "Description" "test point"
-			(at 62.23 134.62 0)
+			(at 62.23 133.35 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7217,6 +7478,76 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:R_US")
+		(at 62.23 107.95 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "4f11b8af-9c8f-4ec8-9302-ba760cea8bc9")
+		(property "Reference" "R5"
+			(at 64.77 106.6799 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "1k"
+			(at 64.77 109.2199 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 63.246 108.204 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 62.23 107.95 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor, US symbol"
+			(at 62.23 107.95 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "ef2b1bb3-7807-4f6b-8fe1-bc48a3508d8f")
+		)
+		(pin "1"
+			(uuid "47dff761-3fb3-4de8-afda-4778c36ab135")
+		)
+		(instances
+			(project "gamegirl"
+				(path "/2da4d3cb-b31d-479b-9839-63253abe201e"
+					(reference "R5")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Connector:TestPoint")
 		(at 148.59 161.29 0)
 		(unit 1)
@@ -7224,10 +7555,9 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "528e3b7a-f388-43a2-88cc-644ee4d5be03")
 		(property "Reference" "TP18"
-			(at 151.13 156.7179 0)
+			(at 147.32 153.162 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7236,7 +7566,7 @@
 			)
 		)
 		(property "Value" "TestPoint"
-			(at 151.13 159.2579 0)
+			(at 147.32 155.702 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7285,7 +7615,7 @@
 	)
 	(symbol
 		(lib_id "Connector:Conn_01x06_Socket")
-		(at 208.28 55.88 0)
+		(at 151.13 26.67 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -7294,7 +7624,7 @@
 		(fields_autoplaced yes)
 		(uuid "52ca3938-fa6d-4ad6-9e2d-412be8143fbb")
 		(property "Reference" "J1"
-			(at 209.55 55.8799 0)
+			(at 152.4 26.6699 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7303,7 +7633,7 @@
 			)
 		)
 		(property "Value" "Conn_01x06_Socket"
-			(at 209.55 58.4199 0)
+			(at 152.4 29.2099 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7312,7 +7642,7 @@
 			)
 		)
 		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical"
-			(at 208.28 55.88 0)
+			(at 151.13 26.67 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7321,7 +7651,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 208.28 55.88 0)
+			(at 151.13 26.67 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7330,7 +7660,7 @@
 			)
 		)
 		(property "Description" "Generic connector, single row, 01x06, script generated"
-			(at 208.28 55.88 0)
+			(at 151.13 26.67 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7367,7 +7697,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 203.2 60.96 270)
+		(at 146.05 31.75 270)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -7376,7 +7706,7 @@
 		(fields_autoplaced yes)
 		(uuid "5c3aa3eb-1189-4733-9bc2-1828f7230ea2")
 		(property "Reference" "#PWR07"
-			(at 196.85 60.96 0)
+			(at 139.7 31.75 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7385,7 +7715,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 199.39 60.9599 90)
+			(at 142.24 31.7499 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7394,7 +7724,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 203.2 60.96 0)
+			(at 146.05 31.75 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7403,7 +7733,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 203.2 60.96 0)
+			(at 146.05 31.75 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7412,7 +7742,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 203.2 60.96 0)
+			(at 146.05 31.75 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7433,16 +7763,17 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 39.37 134.62 0)
+		(lib_id "Device:R_US")
+		(at 39.37 86.36 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "604ad895-fa98-4899-8ac7-529c226de7a6")
-		(property "Reference" "TP10"
-			(at 38.608 127 0)
+		(fields_autoplaced yes)
+		(uuid "5ce15777-7fa1-4cb0-abb1-07c15876486f")
+		(property "Reference" "R1"
+			(at 41.91 85.0899 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7450,8 +7781,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "TestPoint"
-			(at 38.608 129.54 0)
+		(property "Value" "1k"
+			(at 41.91 87.6299 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7459,8 +7790,8 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "TestPoint:TestPoint_Pad_D2.0mm"
-			(at 44.45 134.62 0)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 40.386 86.614 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7469,7 +7800,76 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 44.45 134.62 0)
+			(at 39.37 86.36 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor, US symbol"
+			(at 39.37 86.36 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "3c8a56c2-3ca7-47c5-91f3-52f47b6cad52")
+		)
+		(pin "1"
+			(uuid "aca62896-7c0b-4e56-b7a4-5cdb8cfee348")
+		)
+		(instances
+			(project ""
+				(path "/2da4d3cb-b31d-479b-9839-63253abe201e"
+					(reference "R1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 39.37 133.35 180)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "604ad895-fa98-4899-8ac7-529c226de7a6")
+		(property "Reference" "TP10"
+			(at 47.244 140.97 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "TestPoint"
+			(at 47.244 138.43 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Pad_D2.0mm"
+			(at 34.29 133.35 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 34.29 133.35 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7478,7 +7878,7 @@
 			)
 		)
 		(property "Description" "test point"
-			(at 39.37 134.62 0)
+			(at 39.37 133.35 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7722,7 +8122,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 243.84 58.42 0)
+		(at 143.51 55.88 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -7730,7 +8130,7 @@
 		(dnp no)
 		(uuid "63ad5e45-d26f-4e74-af29-33212e105da2")
 		(property "Reference" "TP17"
-			(at 243.078 50.8 0)
+			(at 142.748 48.26 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7739,7 +8139,7 @@
 			)
 		)
 		(property "Value" "TestPoint"
-			(at 243.078 53.34 0)
+			(at 142.748 50.8 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7748,7 +8148,7 @@
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D2.0mm"
-			(at 248.92 58.42 0)
+			(at 148.59 55.88 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7757,7 +8157,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 248.92 58.42 0)
+			(at 148.59 55.88 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7766,7 +8166,7 @@
 			)
 		)
 		(property "Description" "test point"
-			(at 243.84 58.42 0)
+			(at 143.51 55.88 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7867,7 +8267,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 153.67 52.07 270)
+		(at 99.06 48.26 270)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -7876,7 +8276,7 @@
 		(fields_autoplaced yes)
 		(uuid "6e91bb23-13c3-4ec7-be98-555fb7caea2d")
 		(property "Reference" "#PWR05"
-			(at 147.32 52.07 0)
+			(at 92.71 48.26 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7885,7 +8285,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 149.86 52.0699 90)
+			(at 95.25 48.2599 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7894,7 +8294,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 153.67 52.07 0)
+			(at 99.06 48.26 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7903,7 +8303,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 153.67 52.07 0)
+			(at 99.06 48.26 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7912,7 +8312,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 153.67 52.07 0)
+			(at 99.06 48.26 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8225,7 +8625,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 124.46 59.69 0)
+		(at 76.2 30.48 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -8233,7 +8633,7 @@
 		(dnp no)
 		(uuid "76ac401c-11be-4c97-bfc0-ae2cd258cd8b")
 		(property "Reference" "TP15"
-			(at 123.698 52.07 0)
+			(at 75.438 22.86 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8242,7 +8642,7 @@
 			)
 		)
 		(property "Value" "TestPoint"
-			(at 123.698 54.61 0)
+			(at 75.438 25.4 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8251,7 +8651,7 @@
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D2.0mm"
-			(at 129.54 59.69 0)
+			(at 81.28 30.48 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8260,7 +8660,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 129.54 59.69 0)
+			(at 81.28 30.48 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8269,7 +8669,7 @@
 			)
 		)
 		(property "Description" "test point"
-			(at 124.46 59.69 0)
+			(at 76.2 30.48 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8291,7 +8691,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 39.37 93.98 0)
+		(at 39.37 90.17 180)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -8299,7 +8699,7 @@
 		(dnp no)
 		(uuid "76e4d712-c71d-419a-a078-382863d45f49")
 		(property "Reference" "TP1"
-			(at 38.608 86.36 0)
+			(at 46.99 97.79 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8308,7 +8708,7 @@
 			)
 		)
 		(property "Value" "TestPoint"
-			(at 38.608 88.9 0)
+			(at 46.99 95.25 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8317,7 +8717,7 @@
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D2.0mm"
-			(at 44.45 93.98 0)
+			(at 34.29 90.17 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8326,7 +8726,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 44.45 93.98 0)
+			(at 34.29 90.17 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8335,7 +8735,7 @@
 			)
 		)
 		(property "Description" "test point"
-			(at 39.37 93.98 0)
+			(at 39.37 90.17 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8732,7 +9132,7 @@
 	)
 	(symbol
 		(lib_id "Connector:Conn_01x06_Socket")
-		(at 158.75 57.15 0)
+		(at 104.14 53.34 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -8741,7 +9141,7 @@
 		(fields_autoplaced yes)
 		(uuid "8da8aa21-291f-460d-9c4f-295227fefad0")
 		(property "Reference" "J11"
-			(at 160.02 57.1499 0)
+			(at 105.41 53.3399 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8750,7 +9150,7 @@
 			)
 		)
 		(property "Value" "Conn_01x06_Socket"
-			(at 160.02 59.6899 0)
+			(at 105.41 55.8799 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8759,7 +9159,7 @@
 			)
 		)
 		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical"
-			(at 158.75 57.15 0)
+			(at 104.14 53.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8768,7 +9168,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 158.75 57.15 0)
+			(at 104.14 53.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8777,7 +9177,7 @@
 			)
 		)
 		(property "Description" "Generic connector, single row, 01x06, script generated"
-			(at 158.75 57.15 0)
+			(at 104.14 53.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8881,7 +9281,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 259.08 58.42 0)
+		(at 158.75 55.88 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -8890,7 +9290,7 @@
 		(fields_autoplaced yes)
 		(uuid "91de0675-91c7-431a-bdd0-848adcb3a1d3")
 		(property "Reference" "#PWR021"
-			(at 259.08 64.77 0)
+			(at 158.75 62.23 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8899,7 +9299,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 259.08 63.5 0)
+			(at 158.75 60.96 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8907,7 +9307,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 259.08 58.42 0)
+			(at 158.75 55.88 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8916,7 +9316,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 259.08 58.42 0)
+			(at 158.75 55.88 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8925,7 +9325,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 259.08 58.42 0)
+			(at 158.75 55.88 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9134,7 +9534,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 62.23 114.3 0)
+		(at 62.23 111.76 180)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -9142,7 +9542,7 @@
 		(dnp no)
 		(uuid "9d4e289c-9042-4dd7-96ca-be3f0ba9ee27")
 		(property "Reference" "TP8"
-			(at 61.468 106.68 0)
+			(at 70.104 119.38 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9151,7 +9551,7 @@
 			)
 		)
 		(property "Value" "TestPoint"
-			(at 61.468 109.22 0)
+			(at 70.104 116.84 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9160,7 +9560,7 @@
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D2.0mm"
-			(at 67.31 114.3 0)
+			(at 57.15 111.76 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9169,7 +9569,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 67.31 114.3 0)
+			(at 57.15 111.76 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9178,7 +9578,7 @@
 			)
 		)
 		(property "Description" "test point"
-			(at 62.23 114.3 0)
+			(at 62.23 111.76 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9413,7 +9813,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 62.23 93.98 0)
+		(at 62.23 90.17 180)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -9421,7 +9821,7 @@
 		(dnp no)
 		(uuid "aaf45451-f37a-4039-9713-60fbb34a575b")
 		(property "Reference" "TP4"
-			(at 61.468 86.36 0)
+			(at 69.342 97.79 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9430,7 +9830,7 @@
 			)
 		)
 		(property "Value" "TestPoint"
-			(at 61.468 88.9 0)
+			(at 69.342 95.25 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9439,7 +9839,7 @@
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D2.0mm"
-			(at 67.31 93.98 0)
+			(at 57.15 90.17 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9448,7 +9848,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 67.31 93.98 0)
+			(at 57.15 90.17 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9457,7 +9857,7 @@
 			)
 		)
 		(property "Description" "test point"
-			(at 62.23 93.98 0)
+			(at 62.23 90.17 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9479,7 +9879,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 259.08 58.42 0)
+		(at 158.75 55.88 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -9487,7 +9887,7 @@
 		(dnp no)
 		(uuid "ab23136e-e1f0-4d2a-b317-1a300cb7af4b")
 		(property "Reference" "TP16"
-			(at 258.318 50.8 0)
+			(at 157.988 48.26 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9496,7 +9896,7 @@
 			)
 		)
 		(property "Value" "TestPoint"
-			(at 258.318 53.34 0)
+			(at 157.988 50.8 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9505,7 +9905,7 @@
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D2.0mm"
-			(at 264.16 58.42 0)
+			(at 163.83 55.88 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9514,7 +9914,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 264.16 58.42 0)
+			(at 163.83 55.88 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9523,7 +9923,7 @@
 			)
 		)
 		(property "Description" "test point"
-			(at 259.08 58.42 0)
+			(at 158.75 55.88 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9545,7 +9945,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 53.34 93.98 0)
+		(at 53.34 90.17 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -9553,7 +9953,7 @@
 		(dnp no)
 		(uuid "b1a8419d-9db0-43a0-81d9-9699e8f367cd")
 		(property "Reference" "TP3"
-			(at 52.578 86.36 0)
+			(at 52.578 82.55 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9562,7 +9962,7 @@
 			)
 		)
 		(property "Value" "TestPoint"
-			(at 52.578 88.9 0)
+			(at 52.578 85.09 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9571,7 +9971,7 @@
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D2.0mm"
-			(at 58.42 93.98 0)
+			(at 58.42 90.17 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9580,7 +9980,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 58.42 93.98 0)
+			(at 58.42 90.17 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9589,7 +9989,7 @@
 			)
 		)
 		(property "Description" "test point"
-			(at 53.34 93.98 0)
+			(at 53.34 90.17 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9915,7 +10315,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 30.48 134.62 0)
+		(at 30.48 132.08 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -9924,7 +10324,7 @@
 		(fields_autoplaced yes)
 		(uuid "c024b355-85bb-4cb6-9e58-fc69e159aecb")
 		(property "Reference" "#PWR016"
-			(at 30.48 140.97 0)
+			(at 30.48 138.43 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9933,7 +10333,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 30.48 139.7 0)
+			(at 30.48 137.16 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9941,7 +10341,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 30.48 134.62 0)
+			(at 30.48 132.08 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9950,7 +10350,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 30.48 134.62 0)
+			(at 30.48 132.08 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9959,7 +10359,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 30.48 134.62 0)
+			(at 30.48 132.08 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9981,7 +10381,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 151.13 166.37 0)
+		(at 153.67 167.64 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -9990,7 +10390,7 @@
 		(fields_autoplaced yes)
 		(uuid "c3bff176-92ae-4833-9e74-e201288e20d3")
 		(property "Reference" "#PWR020"
-			(at 151.13 172.72 0)
+			(at 153.67 173.99 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9999,7 +10399,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 151.13 171.45 0)
+			(at 153.67 172.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10007,7 +10407,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 151.13 166.37 0)
+			(at 153.67 167.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10016,7 +10416,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 151.13 166.37 0)
+			(at 153.67 167.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10025,7 +10425,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 151.13 166.37 0)
+			(at 153.67 167.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10047,7 +10447,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 53.34 93.98 0)
+		(at 53.34 90.17 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -10056,7 +10456,7 @@
 		(fields_autoplaced yes)
 		(uuid "c3f7e7ae-34b4-4a6e-b276-a7ac66a45830")
 		(property "Reference" "#PWR013"
-			(at 53.34 100.33 0)
+			(at 53.34 96.52 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10065,7 +10465,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 53.34 99.06 0)
+			(at 53.34 95.25 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10073,7 +10473,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 53.34 93.98 0)
+			(at 53.34 90.17 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10082,7 +10482,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 53.34 93.98 0)
+			(at 53.34 90.17 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10091,7 +10491,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 53.34 93.98 0)
+			(at 53.34 90.17 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10191,7 +10591,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 30.48 134.62 0)
+		(at 30.48 132.08 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -10199,7 +10599,7 @@
 		(dnp no)
 		(uuid "c4ddabf9-33ab-425d-b9ab-c15fc4dd0baf")
 		(property "Reference" "TP9"
-			(at 29.718 127 0)
+			(at 29.718 124.46 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10208,7 +10608,7 @@
 			)
 		)
 		(property "Value" "TestPoint"
-			(at 29.718 129.54 0)
+			(at 29.718 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10217,7 +10617,7 @@
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D2.0mm"
-			(at 35.56 134.62 0)
+			(at 35.56 132.08 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10226,7 +10626,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 35.56 134.62 0)
+			(at 35.56 132.08 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10235,7 +10635,7 @@
 			)
 		)
 		(property "Description" "test point"
-			(at 30.48 134.62 0)
+			(at 30.48 132.08 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10335,7 +10735,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 53.34 134.62 0)
+		(at 53.34 132.08 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -10344,7 +10744,7 @@
 		(fields_autoplaced yes)
 		(uuid "ca8b53c5-01e2-41c5-8a43-2acd5836a63b")
 		(property "Reference" "#PWR017"
-			(at 53.34 140.97 0)
+			(at 53.34 138.43 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10353,7 +10753,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 53.34 139.7 0)
+			(at 53.34 137.16 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10361,7 +10761,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 53.34 134.62 0)
+			(at 53.34 132.08 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10370,7 +10770,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 53.34 134.62 0)
+			(at 53.34 132.08 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10379,7 +10779,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 53.34 134.62 0)
+			(at 53.34 132.08 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10601,7 +11001,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 30.48 93.98 0)
+		(at 30.48 90.17 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -10610,7 +11010,7 @@
 		(fields_autoplaced yes)
 		(uuid "d7d2a3dd-8e1e-4823-92a0-faeae356674c")
 		(property "Reference" "#PWR012"
-			(at 30.48 100.33 0)
+			(at 30.48 96.52 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10619,7 +11019,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 30.48 99.06 0)
+			(at 30.48 95.25 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10627,7 +11027,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 30.48 93.98 0)
+			(at 30.48 90.17 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10636,7 +11036,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 30.48 93.98 0)
+			(at 30.48 90.17 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10645,7 +11045,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 30.48 93.98 0)
+			(at 30.48 90.17 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10667,7 +11067,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 53.34 114.3 0)
+		(at 53.34 110.49 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -10675,7 +11075,7 @@
 		(dnp no)
 		(uuid "d871e1b9-cc05-431d-812e-c313747f13ce")
 		(property "Reference" "TP7"
-			(at 52.578 106.68 0)
+			(at 52.578 102.87 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10684,7 +11084,7 @@
 			)
 		)
 		(property "Value" "TestPoint"
-			(at 52.578 109.22 0)
+			(at 52.578 105.41 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10693,7 +11093,7 @@
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D2.0mm"
-			(at 58.42 114.3 0)
+			(at 58.42 110.49 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10702,7 +11102,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 58.42 114.3 0)
+			(at 58.42 110.49 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10711,7 +11111,7 @@
 			)
 		)
 		(property "Description" "test point"
-			(at 53.34 114.3 0)
+			(at 53.34 110.49 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10726,6 +11126,76 @@
 			(project "gamegirl"
 				(path "/2da4d3cb-b31d-479b-9839-63253abe201e"
 					(reference "TP7")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R_US")
+		(at 62.23 129.54 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "d9882efd-4856-4221-848c-1bc0dd000970")
+		(property "Reference" "R12"
+			(at 64.77 128.2699 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "1k"
+			(at 64.77 130.8099 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 63.246 129.794 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 62.23 129.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor, US symbol"
+			(at 62.23 129.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "3d0c7f2d-91d4-4fd4-89f6-40836f6d83e5")
+		)
+		(pin "1"
+			(uuid "4a5816ba-07cb-44ee-86b3-a8f2818282e4")
+		)
+		(instances
+			(project "gamegirl"
+				(path "/2da4d3cb-b31d-479b-9839-63253abe201e"
+					(reference "R12")
 					(unit 1)
 				)
 			)
@@ -10821,7 +11291,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 53.34 114.3 0)
+		(at 53.34 110.49 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -10830,7 +11300,7 @@
 		(fields_autoplaced yes)
 		(uuid "e096c86c-ea12-41d8-a82a-85b6e061ff02")
 		(property "Reference" "#PWR015"
-			(at 53.34 120.65 0)
+			(at 53.34 116.84 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10839,7 +11309,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 53.34 119.38 0)
+			(at 53.34 115.57 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10847,7 +11317,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 53.34 114.3 0)
+			(at 53.34 110.49 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10856,7 +11326,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 53.34 114.3 0)
+			(at 53.34 110.49 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10865,7 +11335,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 53.34 114.3 0)
+			(at 53.34 110.49 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10978,7 +11448,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 114.3 59.69 0)
+		(at 66.04 30.48 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -10986,7 +11456,7 @@
 		(dnp no)
 		(uuid "f1189ec7-8655-4b9f-9a6a-887bbfb3326b")
 		(property "Reference" "TP14"
-			(at 113.538 52.07 0)
+			(at 65.278 22.86 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10995,7 +11465,7 @@
 			)
 		)
 		(property "Value" "TestPoint"
-			(at 113.538 54.61 0)
+			(at 65.278 25.4 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11004,7 +11474,7 @@
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D2.0mm"
-			(at 119.38 59.69 0)
+			(at 71.12 30.48 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11013,7 +11483,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 119.38 59.69 0)
+			(at 71.12 30.48 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11022,7 +11492,7 @@
 			)
 		)
 		(property "Description" "test point"
-			(at 114.3 59.69 0)
+			(at 66.04 30.48 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11111,7 +11581,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 203.2 53.34 270)
+		(at 146.05 24.13 270)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -11120,7 +11590,7 @@
 		(fields_autoplaced yes)
 		(uuid "f2ea244d-7fa2-44c9-9474-719fc947b2bf")
 		(property "Reference" "#PWR06"
-			(at 196.85 53.34 0)
+			(at 139.7 24.13 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11129,7 +11599,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 199.39 53.3399 90)
+			(at 142.24 24.1299 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11138,7 +11608,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 203.2 53.34 0)
+			(at 146.05 24.13 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11147,7 +11617,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 203.2 53.34 0)
+			(at 146.05 24.13 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11156,7 +11626,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 203.2 53.34 0)
+			(at 146.05 24.13 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11286,17 +11756,17 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 151.13 166.37 0)
+		(lib_id "Device:R_US")
+		(at 39.37 107.95 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "f6d1b0dc-d6f3-4ef3-a20e-c8e78e60e8c2")
-		(property "Reference" "TP20"
-			(at 153.67 161.7979 0)
+		(uuid "f5a9000d-2ecd-429a-8a63-48792c484671")
+		(property "Reference" "R4"
+			(at 41.91 106.6799 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11304,8 +11774,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "TestPoint"
-			(at 153.67 164.3379 0)
+		(property "Value" "1k"
+			(at 41.91 109.2199 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11313,8 +11783,8 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "TestPoint:TestPoint_Pad_D2.0mm"
-			(at 156.21 166.37 0)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 40.386 108.204 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11323,7 +11793,76 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 156.21 166.37 0)
+			(at 39.37 107.95 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor, US symbol"
+			(at 39.37 107.95 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "22d275b4-990a-458b-81b1-f63ce6464bd5")
+		)
+		(pin "1"
+			(uuid "3de5543e-b272-4ea2-922b-351b65119ac2")
+		)
+		(instances
+			(project "gamegirl"
+				(path "/2da4d3cb-b31d-479b-9839-63253abe201e"
+					(reference "R4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 153.67 167.64 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "f6d1b0dc-d6f3-4ef3-a20e-c8e78e60e8c2")
+		(property "Reference" "TP20"
+			(at 152.908 159.766 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "TestPoint"
+			(at 152.908 162.306 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Pad_D2.0mm"
+			(at 158.75 167.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 158.75 167.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11332,7 +11871,7 @@
 			)
 		)
 		(property "Description" "test point"
-			(at 151.13 166.37 0)
+			(at 153.67 167.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11642,7 +12181,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 30.48 114.3 0)
+		(at 30.48 110.49 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -11650,7 +12189,7 @@
 		(dnp no)
 		(uuid "fd18dc8e-80dc-48ae-903e-4fe19e2aca9e")
 		(property "Reference" "TP5"
-			(at 29.718 106.68 0)
+			(at 29.718 102.87 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11659,7 +12198,7 @@
 			)
 		)
 		(property "Value" "TestPoint"
-			(at 29.718 109.22 0)
+			(at 29.718 105.41 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11668,7 +12207,7 @@
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D2.0mm"
-			(at 35.56 114.3 0)
+			(at 35.56 110.49 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11677,7 +12216,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 35.56 114.3 0)
+			(at 35.56 110.49 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11686,7 +12225,7 @@
 			)
 		)
 		(property "Description" "test point"
-			(at 30.48 114.3 0)
+			(at 30.48 110.49 0)
 			(effects
 				(font
 					(size 1.27 1.27)
