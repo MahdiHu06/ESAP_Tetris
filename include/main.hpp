@@ -1,9 +1,7 @@
 // #include <Arduino.h>
 #include <TFT_eSPI.h>
 #include <SPI.h>
-#include <ESP_I2S.h>
 // #include <ESP_NOW.h>
-#include "sdcard.h"
 
 TFT_eSPI tft = TFT_eSPI();
 
