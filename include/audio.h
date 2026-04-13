@@ -12,4 +12,5 @@ extern I2SClass I2S;
 extern File audioFile;
 extern uint8_t chunkBuffer[CHUNK_SIZE];
 
+/// @brief Plays WAV audio from SD card buffer
 void playWav();

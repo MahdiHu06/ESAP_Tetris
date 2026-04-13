@@ -54,29 +54,6 @@ The build system includes:
 
 Libraries are automatically linked during compilation based on `#include` statements and PlatformIO's deep dependency analysis mode.
 
-## Updating Libraries
-
-### TFT_eSPI
-
-To update the local copy:
-
-```bash
-# Option 1: Fetch latest from GitHub
-git submodule update --remote lib/TFT_eSPI
-
-# Option 2: Manual update
-cd lib/TFT_eSPI
-git pull origin master
-```
-
-### Other Libraries
-
-PlatformIO automatically manages remote library versions specified in `platformio.ini`. To update:
-
-```bash
-pio lib update
-```
-
 ## Customization
 
 ### Display Configuration
@@ -95,32 +72,6 @@ Edit [TFT_eSPI/User_Setup.h](TFT_eSPI/User_Setup.h) to:
 pio run -t clean
 pio run
 ```
-
-## Troubleshooting
-
-### Include Path Errors
-
-If compilation fails with missing headers:
-
-1. Verify `platformio.ini` include paths (`-I` flags)
-2. Clean build directory: `pio run -t clean`
-3. Rebuild: `pio run`
-
-### Library Conflicts
-
-If multiple libraries provide the same header:
-
-1. Check `lib_ldf_mode = deep` is set in platformio.ini
-2. Verify include order in source files
-3. Use fully qualified paths (e.g., `<TFT_eSPI/TFT_eSPI.h>`)
-
-### Memory Issues
-
-Some libraries allocate large buffers. Monitor ESP32 heap usage:
-
-- TFT_eSPI sprite buffers: ~40 KB each
-- I2S audio buffers: ~8 KB
-- Total recommended: <256 KB reserved
 
 ## References
 

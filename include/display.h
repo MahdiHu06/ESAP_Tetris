@@ -11,5 +11,10 @@
 
 extern TFT_eSPI tft;
 
+/// @brief Renders game board and pieces
+/// @param s Game state
 void drawGame(State *s);
+
+/// @brief Renders score, next piece, UI
+/// @param s Game state
 void drawUI(State *s);
