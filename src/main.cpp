@@ -1,233 +1,68 @@
 #include "main.hpp"
 
-int in_bounds(int x, int y)
-{
-    return 0 <= x && x < BOARD_W && 0 <= y;
-}
+SPIClass hspi(HSPI);
 
-int can_place(Grid *g, Piece *p)
+void audioTask(void *pvParameters)
 {
-    int i = 4 * p->type + p->rot;
-    int px = p->x, py = p->y;
-    rep(y, 0, 4) rep(x, 0, 4) if ((PIECES[i] >> (4 * y + x)) & 1)
+    printf("Audio task started on core %d\n", xPortGetCoreID());
+
+    // sd card read through hspi
+    hspi.begin(14, 12, 13, 15);
+
+    if (!SD.begin(15, hspi))
     {
-        if (!in_bounds(px + x, py + y))
-            return 0;
-        if (py + y >= BOARD_H)
-            continue;
-        if (g->c[py + y][px + x] > 0)
-            return 0;
-    }
-    return 1;
-}
-
-void lock_piece(Grid *g, Piece *p)
-{
-    int i = 4 * p->type + p->rot;
-    int px = p->x, py = p->y;
-    rep(y, 0, 4) rep(x, 0, 4) if ((PIECES[i] >> (4 * y + x)) & 1)
-    {
-        if (py + y >= BOARD_H)
-            continue;
-        g->c[py + y][px + x] = PCOLOR[p->type];
-    }
-}
-
-int clear_lines(Grid *g)
-{
-    int lc = 0;
-    rep(y, 0, BOARD_H)
-    {
-        int all = 1;
-        rep(x, 0, BOARD_W) if (g->c[y][x] == 0)
-        {
-            all = 0;
-            break;
-        }
-        if (all)
-        {
-            lc += 1;
-            continue;
-        }
-        rep(x, 0, BOARD_W) g->c[y - lc][x] = g->c[y][x];
-    }
-    rep(y, BOARD_H - lc, BOARD_H) rep(x, 0, BOARD_W) g->c[y][x] = 0;
-    return lc;
-}
-
-void rot_piece(Piece *p, int d) { p->rot = (p->rot + 4 + d) % 4; }
-void mv_piece(Piece *p, int dx, int dy)
-{
-    p->x += dx;
-    p->y += dy;
-}
-void update_gravity_rst(State *state) { state->gravity_rst = LEVEL_SPEED[state->lines / 10]; }
-
-// new piece generation, was broken for some reason
-void new_piece(State *state)
-{
-    state->cur = Piece{3, 18, 0, state->nxt_type};
-    int t1 = random(7);
-    if (state->nxt_type == t1)
-    {
-        t1 = random(7);
-    }
-    state->nxt_type = t1;
-}
-
-// initialisation
-void init_state(State *state)
-{
-    state->score = 0;
-    state->lines = 0;
-    rep(y, 0, BOARD_H) rep(x, 0, BOARD_W)(state->grid).c[y][x] = 0;
-    state->gravity_rst = LEVEL_SPEED[0];
-    state->gravity = state->gravity_rst;
-    state->alive = 1;
-
-    prevScore = -1;
-    prevNextType = -1;
-
-    state->nxt_type = random(7);
-    new_piece(state);
-}
-
-void update(State *state, const Input *input)
-{
-    if (!state->alive)
+        printf("Card Mount Failed\n");
         return;
-    Piece *p = &state->cur;
-    Grid *g = &state->grid;
-
-    if (input->L)
-    {
-        mv_piece(p, -1, 0);
-        if (!can_place(g, p))
-            mv_piece(p, +1, 0);
-    }
-    else if (input->R)
-    {
-        mv_piece(p, +1, 0);
-        if (!can_place(g, p))
-            mv_piece(p, -1, 0);
     }
 
-    if (input->Z)
+    uint8_t cardType = SD.cardType();
+    if (cardType == CARD_NONE)
     {
-        rot_piece(p, +1);
-        if (!can_place(g, p))
-            rot_piece(p, -1);
-    }
-    else if (input->X)
-    {
-        rot_piece(p, -1);
-        if (!can_place(g, p))
-            rot_piece(p, +1);
+        printf("No SD card attached\n");
+        return;
     }
 
-    if (input->D)
-        state->gravity = min(state->gravity, 2);
+    // File path
+    const char *wavPath = "/tetris.wav";
 
-    state->gravity--;
-    if (state->gravity == 0)
+    // Load WAV
+    File wavFile = SD.open(wavPath);
+    if (wavFile && !wavFile.isDirectory())
     {
-        state->gravity = state->gravity_rst;
-        mv_piece(p, 0, -1);
-        if (!can_place(g, p))
+        wavBufferSize = wavFile.size();
+        printf("WAV File size: %u bytes\n", (unsigned int)wavBufferSize);
+        wavBuffer = (uint8_t *)malloc(wavBufferSize);
+        if (wavBuffer != nullptr)
         {
-            mv_piece(p, 0, +1);
-            if (!can_place(g, p))
-            {
-                state->alive = 0;
-            } // end game
-
-            lock_piece(g, p);
-            int lc = clear_lines(g);
-            if (lc > 0)
-            {
-                state->lines += lc;
-                state->score += PTS[lc] * (1 + (state->lines / 10));
-                state->gravity_rst = LEVEL_SPEED[state->lines / 10];
-                state->gravity = min(state->gravity, state->gravity_rst);
-            }
-            new_piece(state);
+            wavFile.read(wavBuffer, wavBufferSize);
+            printf("WAV loaded into buffer\n");
         }
-    }
-}
-
-void drawGame(State *s)
-{
-    Grid *g = &s->grid;
-    Piece *p = &s->cur;
-
-    for (int y = BOARD_H - 1; y >= 0; y--)
-    {
-        for (int x = 0; x < BOARD_W; x++)
+        else
         {
-            int c = g->c[y][x];
-
-            int dx = x - p->x;
-            int dy = y - p->y;
-            if (0 <= dx && dx < 4 && 0 <= dy && dy < 4)
-            {
-                int i = 4 * p->type + p->rot;
-                if ((PIECES[i] >> (4 * dy + dx)) & 1)
-                {
-                    c = PCOLOR[p->type];
-                }
-            }
-
-            uint16_t blockColor = TFT_BLACK;
-            if (c == 1)
-                blockColor = TFT_RED;
-            else if (c == 2)
-                blockColor = TFT_GREEN;
-            else if (c == 3)
-                blockColor = TFT_BLUE;
-
-            int screenX = OFFSET_X + (x * BLOCK_SIZE);
-            int screenY = OFFSET_Y + ((BOARD_H - 1 - y) * BLOCK_SIZE);
-
-            tft.fillRect(screenX, screenY, BLOCK_SIZE - 1, BLOCK_SIZE - 1, blockColor);
+            printf("Failed to allocate WAV buffer\n");
         }
+        wavFile.close();
     }
-}
-void drawUI(State *s)
-{
-
-    tft.drawRect(OFFSET_X - 1, OFFSET_Y - 1, (BOARD_W * BLOCK_SIZE) + 2, (BOARD_H * BLOCK_SIZE) + 2, TFT_WHITE);
-    int uiX = 180;
-
-    if (s->nxt_type != prevNextType)
+    else
     {
-        tft.fillRect(uiX, 20, 80, 70, TFT_BLACK);
-        tft.setTextColor(TFT_CYAN, TFT_BLACK);
-        tft.drawString("NEXT", uiX, 20, 2);
-
-        int type = s->nxt_type;
-        uint16_t color = (PCOLOR[type] == 1) ? TFT_RED : (PCOLOR[type] == 2 ? TFT_GREEN : TFT_BLUE);
-
-        for (int y = 0; y < 4; y++)
-        {
-            for (int x = 0; x < 4; x++)
-            {
-                if ((PIECES[4 * type] >> (4 * (3 - y) + x)) & 1)
-                {
-                    tft.fillRect(uiX + (x * 10), 40 + (y * 10), 9, 9, color);
-                }
-            }
-        }
-        prevNextType = s->nxt_type;
+        printf("Failed to open WAV file\n");
     }
 
-    // 3. Score (Now clearly visible at bottom right)
-    if (s->score != prevScore)
+    // i2s audio
+    // still need to verify the pins
+    I2S.setSckPin(27);
+    I2S.setFsPin(25);
+    I2S.setDataOutPin(26);
+
+    if (!I2S.begin(I2S_PHILIPS_MODE, 44100, 16))
     {
-        tft.fillRect(uiX, 180, 100, 40, TFT_BLACK);
-        tft.setTextColor(TFT_WHITE, TFT_BLACK);
-        tft.drawString("SCORE", uiX, 180, 2);
-        tft.drawNumber(s->score, uiX, 195, 4); // Larger font for score
-        prevScore = s->score;
+        printf("I2S Mono Init Failed\n");
+    }
+
+    while (true)
+    {
+        playWav();
+        vTaskDelay(1);
     }
 }
 
@@ -235,6 +70,7 @@ void setup()
 {
     Serial.begin(115200);
 
+    // display
     tft.init();
     tft.setRotation(3);
     tft.fillScreen(TFT_BLACK);
@@ -250,6 +86,15 @@ void setup()
 
     gameState.paused = true;
     drawUI(&gameState);
+
+    xTaskCreatePinnedToCore(
+        audioTask,
+        "AudioTask",
+        10000,
+        NULL,
+        2,
+        NULL,
+        0);
 }
 
 void loop()

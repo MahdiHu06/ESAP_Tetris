@@ -7,6 +7,10 @@
 #include <FS.h>
 #include <SPI.h>
 
+uint8_t *wavBuffer = nullptr;
+size_t wavBufferSize = 0;
+size_t wavOffset = 0;
+
 void listDir(fs::FS &fs, const char *dirname, uint8_t levels);
 void createDir(fs::FS &fs, const char *path);
 void removeDir(fs::FS &fs, const char *path);

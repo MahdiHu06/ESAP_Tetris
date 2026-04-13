@@ -3,6 +3,7 @@
 #include <TFT_eSPI.h>
 #include <SPI.h>
 #include "main.hpp"
+#include "logic.h"
 
 TFT_eSPI tft = TFT_eSPI();
 
