@@ -1,7 +1,11 @@
 #pragma once
 
-#include "display.h"
-#include "main.hpp"
+#include <Arduino.h>
+
+#define BOARD_W 10
+#define BOARD_H 20
+#define rep(i, a, b) for (int i = (a); i < (b); i++)
+#define MIN(a, b) ((a) < (b) ? (a) : (b))
 
 const int LEVEL_SPEED[30] = {
     48, 43, 38, 33, 28, 23, 18, 13, 8,
@@ -58,18 +62,18 @@ void update(State *state, const Input *input);
 void drawGame(State *s);
 void drawUI(State *s);
 
-State gameState;
-Input gameInput;
+extern State gameState;
+extern Input gameInput;
 
-bool lastRot = false;
-unsigned long lPressTime = 0;
-bool lDasActive = false;
-unsigned long rPressTime = 0;
-bool rDasActive = false;
-bool lastStart = false;
+extern bool lastRot;
+extern unsigned long lPressTime;
+extern bool lDasActive;
+extern unsigned long rPressTime;
+extern bool rDasActive;
+extern bool lastStart;
 
-int prevScore = -1;
-int prevNextType = -1;
+extern int prevScore;
+extern int prevNextType;
 
 int in_bounds(int x, int y);
 int can_place(Grid *g, Piece *p);

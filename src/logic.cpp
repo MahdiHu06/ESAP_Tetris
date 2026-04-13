@@ -126,7 +126,7 @@ void update(State *state, const Input *input)
     }
 
     if (input->D)
-        state->gravity = min(state->gravity, 2);
+        state->gravity = MIN(state->gravity, 2);
 
     state->gravity--;
     if (state->gravity == 0)
@@ -148,7 +148,7 @@ void update(State *state, const Input *input)
                 state->lines += lc;
                 state->score += PTS[lc] * (1 + (state->lines / 10));
                 state->gravity_rst = LEVEL_SPEED[state->lines / 10];
-                state->gravity = min(state->gravity, state->gravity_rst);
+                state->gravity = MIN(state->gravity, state->gravity_rst);
             }
             new_piece(state);
         }

@@ -1,5 +1,7 @@
 #include "audio.h"
 
+I2SClass I2S;
+
 void playWav()
 {
     if (wavBuffer == nullptr || wavBufferSize == 0)
@@ -9,9 +11,12 @@ void playWav()
     const uint8_t *pcmStart = wavBuffer + 44;
 
     size_t remaining = pcmTotalSize - wavOffset;
-    size_t toWrite = (remaining < 1024) ? remaining : 1024;
+    size_t toWrite = (remaining < CHUNK_SIZE) ? remaining : CHUNK_SIZE;
 
-    I2S.write(pcmStart + wavOffset, toWrite);
+    // Use the I2S object provided by the library
+    // cast to uint8_t* as required by the header provided
+    I2S.write((uint8_t *)(pcmStart + wavOffset), toWrite);
+
     wavOffset += toWrite;
 
     if (wavOffset >= pcmTotalSize)

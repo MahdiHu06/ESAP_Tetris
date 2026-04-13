@@ -50,13 +50,12 @@ void audioTask(void *pvParameters)
 
     // i2s audio
     // still need to verify the pins
-    I2S.setSckPin(27);
-    I2S.setFsPin(25);
-    I2S.setDataOutPin(26);
+    I2S.setPins(26, 25, 22, -1, -1);
 
-    if (!I2S.begin(I2S_PHILIPS_MODE, 44100, 16))
+    if (!I2S.begin(I2S_MODE_STD, 44100, I2S_DATA_BIT_WIDTH_16BIT, I2S_SLOT_MODE_STEREO))
     {
-        printf("I2S Mono Init Failed\n");
+        // Handle initialization failure
+        vTaskDelete(NULL);
     }
 
     while (true)
