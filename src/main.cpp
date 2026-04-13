@@ -23,36 +23,22 @@ void audioTask(void *pvParameters)
     }
 
     // File path
-    const char *wavPath = "/tetris.wav";
-
-    // Load WAV
-    File wavFile = SD.open(wavPath);
-    if (wavFile && !wavFile.isDirectory())
+    audioFile = SD.open("/tetris.wav");
+    if (!audioFile || audioFile.isDirectory())
     {
-        wavBufferSize = wavFile.size();
-        printf("WAV File size: %u bytes\n", (unsigned int)wavBufferSize);
-        wavBuffer = (uint8_t *)malloc(wavBufferSize);
-        if (wavBuffer != nullptr)
-        {
-            wavFile.read(wavBuffer, wavBufferSize);
-            printf("WAV loaded into buffer\n");
-        }
-        else
-        {
-            printf("Failed to allocate WAV buffer\n");
-        }
-        wavFile.close();
+        printf("Failed to open WAV file\n");
     }
     else
     {
-        printf("Failed to open WAV file\n");
+        audioFile.seek(44);
+        printf("File opened, ready to stream\n");
     }
 
     // i2s audio
     // still need to verify the pins
     I2S.setPins(26, 25, 22, -1, -1);
 
-    if (!I2S.begin(I2S_MODE_STD, 44100, I2S_DATA_BIT_WIDTH_16BIT, I2S_SLOT_MODE_STEREO))
+    if (!I2S.begin(I2S_MODE_STD, 44100, I2S_DATA_BIT_WIDTH_16BIT, I2S_SLOT_MODE_MONO))
     {
         // Handle initialization failure
         vTaskDelete(NULL);

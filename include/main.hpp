@@ -6,6 +6,7 @@
 #include "display.h"
 #include "logic.h"
 #include "audio.h"
+#include "globals.hpp"
 // #include <ESP_NOW.h>
 
 // pin Definitions
