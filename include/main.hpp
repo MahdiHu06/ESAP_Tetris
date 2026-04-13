@@ -1,11 +1,11 @@
+#pragma once
+
 // #include <Arduino.h>
-#include <TFT_eSPI.h>
 #include <SPI.h>
 #include <ESP_I2S.h>
 // #include <ESP_NOW.h>
 #include "sdcard.h"
-
-TFT_eSPI tft = TFT_eSPI();
+#include "display.h"
 
 #define BOARD_W 10
 #define BOARD_H 20
