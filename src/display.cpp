@@ -42,13 +42,12 @@ void drawUI(State *s)
 {
 
     tft.drawRect(OFFSET_X - 1, OFFSET_Y - 1, (BOARD_W * BLOCK_SIZE) + 2, (BOARD_H * BLOCK_SIZE) + 2, TFT_WHITE);
-    int uiX = 180;
 
     if (s->nxt_type != prevNextType)
     {
-        tft.fillRect(uiX, 20, 80, 70, TFT_BLACK);
+        tft.fillRect(UI_LEFT_MARGIN, 20, 80, 70, TFT_BLACK);
         tft.setTextColor(TFT_CYAN, TFT_BLACK);
-        tft.drawString("NEXT", uiX, 20, 2);
+        tft.drawString("NEXT", UI_LEFT_MARGIN, 20, 2);
 
         int type = s->nxt_type;
         uint16_t color = (PCOLOR[type] == 1) ? TFT_RED : (PCOLOR[type] == 2 ? TFT_GREEN : TFT_BLUE);
@@ -59,7 +58,7 @@ void drawUI(State *s)
             {
                 if ((PIECES[4 * type] >> (4 * (3 - y) + x)) & 1)
                 {
-                    tft.fillRect(uiX + (x * 10), 40 + (y * 10), 9, 9, color);
+                    tft.fillRect(UI_LEFT_MARGIN + (x * 10), 40 + (y * 10), 9, 9, color);
                 }
             }
         }
@@ -69,10 +68,10 @@ void drawUI(State *s)
     // 3. Score (Now clearly visible at bottom right)
     if (s->score != prevScore)
     {
-        tft.fillRect(uiX, 180, 100, 40, TFT_BLACK);
+        tft.fillRect(UI_LEFT_MARGIN, 180, 100, 40, TFT_BLACK);
         tft.setTextColor(TFT_WHITE, TFT_BLACK);
-        tft.drawString("SCORE", uiX, 180, 2);
-        tft.drawNumber(s->score, uiX, 195, 4); // Larger font for score
+        tft.drawString("SCORE", UI_LEFT_MARGIN, 180, 2);
+        tft.drawNumber(s->score, UI_LEFT_MARGIN, 195, 4); // Larger font for score
         prevScore = s->score;
     }
 }

@@ -4,10 +4,10 @@
 #include <SPI.h>
 #include "logic.h"
 
-#define BLOCK_SIZE 11
-#define OFFSET_X 20
-#define OFFSET_Y 10
-#define UI_LEFT_MARGIN 160
+#define BLOCK_SIZE 14
+#define OFFSET_X 80
+#define OFFSET_Y 20
+#define UI_LEFT_MARGIN 260
 
 extern TFT_eSPI tft;
 
